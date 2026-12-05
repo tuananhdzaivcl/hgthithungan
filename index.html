@@ -1,198 +1,283 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Thông Báo Đóng Cửa - Bán Source Code</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #0a0a0a;
-            --panel-bg: rgba(20, 20, 25, 0.95);
-            --border-color: rgba(255, 255, 255, 0.1);
-            --text-main: #e0e0e0;
-            --text-muted: #888;
-            --gold: #d4af37;
-            --zalo-blue: #0068ff;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
-
-        body {
-            background-color: var(--bg-color);
-            background-image: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.95)), url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop');
-            background-size: cover;
-            background-position: center;
-            color: var(--text-main);
-            font-family: 'Roboto', sans-serif;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            overflow-x: hidden;
-        }
-
-        .announcement-box {
-            width: 100%;
-            max-width: 500px;
-            background: var(--panel-bg);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 40px 30px;
-            text-align: center;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.9);
-            position: relative;
-            animation: fadeIn 0.8s ease-out;
-        }
-
-        @keyframes fadeIn {
-            0% { opacity: 0; transform: translateY(20px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-
-        .icon {
-            font-size: 55px;
-            margin-bottom: 20px;
-            display: inline-block;
-            opacity: 0.8;
-        }
-
-        .title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 22px;
-            font-weight: 900;
-            color: #ff3333;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 15px;
-            line-height: 1.4;
-            text-shadow: 0 0 15px rgba(255, 51, 51, 0.4);
-        }
-
-        .content {
-            font-size: 14px;
-            color: #ccc;
-            line-height: 1.7;
-            margin-bottom: 25px;
-            text-align: justify;
-            text-align-last: center;
-        }
-
-        .highlight {
-            color: #fff;
-            font-weight: 700;
-        }
-
-        /* KHUNG BÁN CODE */
-        .sale-box {
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.02));
-            border: 1px dashed var(--gold);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 25px;
-            position: relative;
-        }
-
-        .sale-title {
-            font-family: 'Orbitron', sans-serif;
-            color: var(--gold);
-            font-size: 16px;
-            font-weight: 700;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-        }
-
-        .price-tag {
-            font-size: 32px;
-            font-weight: 900;
-            color: #fff;
-            margin-bottom: 5px;
-            text-shadow: 0 0 10px rgba(255,255,255,0.3);
-        }
-        
-        .price-tag span { font-size: 18px; color: var(--gold); }
-
-        .sale-desc {
-            font-size: 12px;
-            color: #aaa;
-            font-style: italic;
-        }
-
-        /* NÚT ZALO */
-        .zalo-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            width: 100%;
-            background: linear-gradient(135deg, #0055cc, var(--zalo-blue));
-            color: white;
-            text-decoration: none;
-            padding: 16px 20px;
-            border-radius: 10px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 16px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            box-shadow: 0 8px 20px rgba(0, 104, 255, 0.4);
-            border: 1px solid #3388ff;
-            transition: all 0.2s ease;
-        }
-
-        .zalo-btn:active { transform: scale(0.96); }
-
-        .zalo-btn svg {
-            width: 22px;
-            height: 22px;
-            fill: currentColor;
-        }
-
-        .footer {
-            padding-top: 20px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            font-family: 'Orbitron', sans-serif;
-            font-size: 11px;
-            color: #555;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cho bạn này</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;overflow:hidden;background:#0b1030;font-family:'Baloo 2',system-ui,'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
+.scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .7s}
+.scene.on{opacity:1;pointer-events:auto}
+#faces{background:linear-gradient(160deg,#fff3d6,#ffd9e0);color:#4a2c2c;cursor:pointer}
+#faces svg{width:min(70vw,300px);height:auto;filter:drop-shadow(0 8px 0 rgba(120,60,60,.12));transition:transform .4s}
+#faces:active svg{transform:scale(.94) rotate(-3deg)}
+#cap{font-size:clamp(22px,5vw,30px);font-weight:700;margin:14px 0 4px}
+#sub{font-size:clamp(15px,3.6vw,18px);max-width:420px;opacity:.8;min-height:48px}
+.hint{font-size:14px;opacity:.6;margin-top:10px;animation:bl 2s infinite}
+@keyframes bl{50%{opacity:.2}}
+#dots{display:flex;gap:8px;margin-top:16px}
+#dots i{width:9px;height:9px;border-radius:50%;background:#4a2c2c;opacity:.2;transition:.3s}
+#dots i.a{opacity:.8;transform:scale(1.3)}
+#walk{background:linear-gradient(#ffe9b0,#ffd9e0);color:#fff;transition:opacity .7s}
+#walk.night{background:linear-gradient(#0b1030,#2a2060)}
+#walk{transition:opacity .7s,background 3s}
+#walk svg{width:150px;animation:hop .6s infinite alternate ease-in-out}
+@keyframes hop{to{transform:translateY(-14px) rotate(4deg)}}
+#walk p{font-size:20px;color:#4a2c2c;transition:color 3s}
+#walk.night p{color:#eef}
+#gal{background:radial-gradient(ellipse at 30% 20%,#2b2370 0,transparent 55%),radial-gradient(ellipse at 75% 35%,#4a1f5e 0,transparent 50%),#070b22;padding:0;touch-action:none;cursor:pointer}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#gtxt{position:absolute;top:12%;left:0;right:0;color:#dfe6ff;font-size:20px;padding:0 24px;pointer-events:none;transition:opacity .5s}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .8s;z-index:9}
+#end{background:linear-gradient(#1b1650,#4b2a6b 55%,#a2506e);color:#fff4ea;justify-content:flex-start;overflow-y:auto;padding:60px 24px 80px}
+#end .heart{font-size:54px;animation:hb 1.6s infinite}
+@keyframes hb{50%{transform:scale(1.15)}}
+#end h1{font-size:clamp(26px,6vw,34px);margin:8px 0 22px}
+#end p{max-width:440px;font-size:clamp(16px,3.8vw,19px);line-height:1.6;margin:0 0 16px;opacity:0;transform:translateY(14px);filter:blur(8px)}
+#end.on p{animation:up 1s forwards}
+@keyframes up{to{opacity:1;transform:none;filter:blur(0)}}
+#end .box{background:rgba(255,255,255,.12);border-radius:16px;padding:14px 18px;max-width:440px;font-size:16px}
+#faces{overflow:hidden}
+#faces>*:not(.blob){position:relative;z-index:1}
+.blob{position:absolute;border-radius:50%;filter:blur(45px);opacity:.6;z-index:0;animation:drift 11s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(50px,-60px) scale(1.3)}}
+#faces svg{filter:drop-shadow(0 14px 20px rgba(160,70,90,.28))}
+#face{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(1.5deg)}}
+#face.in svg{animation:pop .8s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.3) rotate(-16deg);opacity:0}100%{transform:none;opacity:1}}
+#cap.in,#sub.in{animation:rise .7s .15s both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.eyes{transform-origin:100px 110px;animation:blink 4s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.fx{position:fixed;pointer-events:none;z-index:20;font-size:22px;margin:-11px 0 0 -11px;animation:fx 1.2s ease-out forwards}
+@keyframes fx{to{transform:translate(var(--dx),var(--dy)) scale(.3) rotate(var(--r));opacity:0}}
+#walk .st{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:0;transition:opacity 3s;animation:tw 2s infinite alternate}
+#walk.night .st{opacity:1}
+@keyframes tw{to{transform:scale(.3)}}
+#moon{position:absolute;top:12%;right:14%;width:72px;height:72px;border-radius:50%;background:#fff8d6;box-shadow:0 0 60px 14px rgba(255,240,180,.5);opacity:0;transform:translateY(70px);transition:all 3s ease-out}
+#walk.night #moon{opacity:1;transform:none}
+#gal::before{content:"";position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(circle at 20% 30%,rgba(120,90,255,.35),transparent 40%),radial-gradient(circle at 80% 60%,rgba(255,100,170,.25),transparent 45%);animation:neb 30s ease-in-out infinite alternate}
+@keyframes neb{to{transform:rotate(14deg) scale(1.2)}}
+.fl{position:fixed;bottom:-30px;pointer-events:none;z-index:5;opacity:0;animation:fl linear infinite}
+@keyframes fl{10%{opacity:.85}100%{transform:translate(var(--sx),-110vh) rotate(40deg);opacity:0}}
+#end p.big{font-size:clamp(32px,10vw,56px);font-weight:700;line-height:1.12;margin:30px 0 26px;opacity:0;color:#fff;text-shadow:0 0 18px rgba(255,150,190,.9),0 0 40px rgba(255,120,170,.6)}
+#end.on p.big{animation:up 1.2s forwards,pls 2s 10.8s ease-in-out infinite}
+@keyframes pls{50%{transform:scale(1.06)}}
+.vbtn{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(8px);padding:14px 32px;border-radius:999px;background:linear-gradient(135deg,#ff7aa8,#ffb86b);color:#fff;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 8px 28px rgba(255,122,168,.5)}
+#end.on .vbtn{animation:up 1s 11s forwards}
+.vbtn:active{transform:scale(.95)!important}
+</style>
 </head>
 <body>
 
-    <div class="announcement-box">
-        <div class="icon">🚫</div>
-        
-        <div class="title">THÔNG BÁO ĐÓNG CỬA<br>VĨNH VIỄN</div>
-        
-        <div class="content">
-            Cảm ơn các bạn đã đồng hành và sử dụng Tool trong thời gian qua.<br><br>
-            Do nhận thấy những <span class="highlight">vấn đề nghiêm trọng về tài chính</span> của việc cờ bạc, Admin quyết định <span class="highlight">đóng cửa vĩnh viễn</span> dự án này để bảo vệ cộng đồng.
-        </div>
+<div class="scene on" id="faces">
+  <div class="blob" style="width:280px;height:280px;background:#ffc2d1;top:-60px;left:-70px"></div>
+  <div class="blob" style="width:240px;height:240px;background:#ffe08a;bottom:-50px;right:-60px;animation-delay:-4s"></div>
+  <div class="blob" style="width:200px;height:200px;background:#c9b6ff;bottom:20%;left:-40px;animation-delay:-7s"></div>
+  <div id="face"></div>
+  <div id="cap"></div>
+  <div id="sub"></div>
+  <div id="dots"></div>
+  <div class="hint">chạm vào bé để đi tiếp 👆</div>
+</div>
 
-        <!-- KHUNG BÁN CODE -->
-        <div class="sale-box">
-            <div class="sale-title">Thanh Lý Source Code</div>
-            <div class="price-tag">20.000<span> VNĐ</span></div>
-            <div class="sale-desc">(Bao gồm toàn bộ code HTML, 14 thuật toán, giao diện VIP)</div>
-        </div>
+<div class="scene" id="walk">
+  <div id="moon"></div>
+  <div id="wface" style="position:relative"></div>
+  <p>Đi theo mình nhé…<br>mình có thứ muốn cho cậu xem ✨</p>
+</div>
 
-        <!-- NÚT LIÊN HỆ -->
-        <a href="https://zalo.me/0339651811" class="zalo-btn" target="_blank">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 2C6.48 2 2 5.92 2 10.75c0 2.76 1.54 5.21 3.94 6.79L5 22l4.91-2.54c.68.14 1.38.21 2.09.21 5.52 0 10-3.92 10-8.75S17.52 2 12 2zm1.25 12.5h-2.5v-2.5h2.5v2.5zm0-4.17h-2.5V5.83h2.5v4.5z"/>
-            </svg>
-            LIÊN HỆ MUA: 0339651811
-        </a>
+<div class="scene" id="gal">
+  <canvas id="cv"></canvas>
+  <div id="gtxt">Nhấn giữ vào bầu trời nhé 🌌<br><small style="opacity:.7">và đừng buông tay trong 3 giây</small></div>
+</div>
 
-        <div class="footer">
-            DEV TUAN ANH
-        </div>
-    </div>
+<div id="flash"></div>
 
+<div class="scene" id="end">
+  <div class="heart">💛</div>
+  <h1>HI LÔ,</h1>
+  <p style="animation-delay:.6s">M không có lỗi gì hết. Những hình ảnh, video ác ý đó nói về người gửi chúng, chứ không nói gì về giá trị của m.</p>
+  <p style="animation-delay:2.4s">M có quyền chặn, báo cáo và không xem nữa. M không cần phải “chịu đựng cho xong”.</p>
+  <p style="animation-delay:4.2s">Cảm thấy nặng nề, buồn hay mệt không phải là yếu đuối. Đó là dấu hiệu m đã chịu đựng quá nhiều rồi.</p>
+  <p style="animation-delay:6s">Hãy kể với một người m tin: bạn thân, người nhà, hay thầy cô. M không phải gánh một mình.</p>
+  <p style="animation-delay:7.8s">Ngày mai chưa chắc đã tốt hơn ngay, nhưng sẽ nhẹ hơn từng chút một. T vẫn luôn ở đây. 🌙</p>
+  <p class="big" style="animation-delay:9.6s">MÀY VUI LÊN CHO TAOOOOO</p>
+  <a class="vbtn" href="https://youtu.be/XqZsoesa55w?feature=shared" target="_blank" rel="noopener noreferrer">▶ Xem video để vui hơn!!!!!!!</a>
+</div>
+
+<script>
+// ---------- Khuôn mặt (SVG tự vẽ) ----------
+const EYE={
+  arc:'<path d="M66 110Q76 100 86 110M114 110Q124 100 134 110" fill="none" stroke="#222" stroke-width="5" stroke-linecap="round"/>',
+  dot:'<circle cx="76" cy="110" r="6" fill="#222"/><circle cx="124" cy="110" r="6" fill="#222"/>',
+  sad:'<circle cx="76" cy="112" r="6" fill="#222"/><circle cx="124" cy="112" r="6" fill="#222"/><path d="M72 120q-4 12 0 16q4-4 0-16z" fill="#7ac6ff"/>',
+  wide:'<circle cx="76" cy="110" r="11" fill="#fff" stroke="#222" stroke-width="3"/><circle cx="124" cy="110" r="11" fill="#fff" stroke="#222" stroke-width="3"/><circle cx="76" cy="110" r="4" fill="#222"/><circle cx="124" cy="110" r="4" fill="#222"/>',
+  shut:'<path d="M66 108Q76 117 86 108M114 108Q124 117 134 108" fill="none" stroke="#222" stroke-width="5" stroke-linecap="round"/>'
+};
+const MOUTH={
+  open:'<path d="M74 128Q100 164 126 128Z" fill="#c0392b" stroke="#5a2020" stroke-width="3" stroke-linejoin="round"/>',
+  frown:'<path d="M82 146Q100 130 118 146" fill="none" stroke="#5a2020" stroke-width="5" stroke-linecap="round"/>',
+  grit:'<path d="M78 140h44" stroke="#5a2020" stroke-width="5" stroke-linecap="round"/>',
+  o:'<ellipse cx="100" cy="142" rx="10" ry="13" fill="#c0392b" stroke="#5a2020" stroke-width="3"/>',
+  tongue:'<path d="M76 130Q100 152 124 130Z" fill="#c0392b" stroke="#5a2020" stroke-width="3" stroke-linejoin="round"/><ellipse cx="108" cy="144" rx="9" ry="8" fill="#ff8fa3"/>',
+  soft:'<path d="M86 134Q100 146 114 134" fill="none" stroke="#5a2020" stroke-width="5" stroke-linecap="round"/>'
+};
+const BROW={
+  up:['M60 90Q74 80 90 90','M110 90Q126 80 140 90'],
+  sad:['M60 98L90 86','M110 86L140 98'],
+  angry:['M60 84L90 98','M110 98L140 84'],
+  high:['M62 80Q76 70 90 80','M110 80Q124 70 138 80'],
+  half:['M60 92Q74 84 90 92','M110 80Q126 74 140 86'],
+  calm:['M62 94Q76 90 90 94','M110 94Q124 90 138 94']
+};
+function face(e,b,m,extra=''){
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="khuôn mặt bé bút chì">
+  <circle cx="38" cy="112" r="11" fill="#ffd9b8" stroke="#c99a7a" stroke-width="3"/><circle cx="162" cy="112" r="11" fill="#ffd9b8" stroke="#c99a7a" stroke-width="3"/>
+  <ellipse cx="100" cy="110" rx="62" ry="58" fill="#ffd9b8" stroke="#c99a7a" stroke-width="3"/>
+  <path d="M38 88Q40 34 100 32Q160 34 162 88Q134 62 100 64Q66 62 38 88Z" fill="#2a2222"/>
+  <circle cx="64" cy="132" r="9" fill="#ff9bab" opacity=".5"/><circle cx="136" cy="132" r="9" fill="#ff9bab" opacity=".5"/>
+  <path d="${BROW[b][0]}M${BROW[b][1].slice(1)}" fill="none" stroke="#222" stroke-width="10" stroke-linecap="round"/>
+  <g class="eyes">${EYE[e]}</g>${MOUTH[m]}${extra}</svg>`;
+}
+const CARDS=[
+  {f:face('arc','up','open'),t:'Có ngày cười toe toét 😄',s:'Vui là chuyện rất đáng có, và cậu xứng đáng có nhiều ngày như vậy.'},
+  {f:face('sad','sad','frown'),t:'Có ngày buồn thiu 😢',s:'Buồn cũng được. Khóc cũng được. Cậu không cần giả vờ ổn.'},
+  {f:face('dot','angry','grit'),t:'Có ngày tức xì khói 😤',s:'Tức giận khi bị đối xử tệ là phản ứng hoàn toàn bình thường.'},
+  {f:face('wide','high','o'),t:'Có ngày bất ngờ sốc luôn 😲',s:'Đời đôi khi ném vào mặt mình những điều chẳng ai ngờ tới.'},
+  {f:face('arc','half','tongue'),t:'Có ngày lè lưỡi mặc kệ thiên hạ 😜',s:'Những lời ác ý cứ để chúng trôi đi, đừng mang về nhà.'},
+  {f:face('shut','calm','soft'),t:'Và có ngày chỉ cần được ôm 🤗',s:'Hôm nay, bé muốn dẫn cậu đi xem một thứ.'}
+];
+let ci=0;const $=id=>document.getElementById(id);
+function show(i){
+  const c=CARDS[i];$('face').innerHTML=c.f;$('cap').textContent=c.t;$('sub').textContent=c.s;
+  [$('face'),$('cap'),$('sub')].forEach(el=>{el.classList.remove('in');void el.offsetWidth;el.classList.add('in');});
+  $('dots').innerHTML=CARDS.map((_,k)=>`<i class="${k==i?'a':''}"></i>`).join('');
+}
+function burst(x,y,n=10){
+  const em=['💛','✨','⭐','💖','🌟'];
+  for(let i=0;i<n;i++){
+    const s=document.createElement('span'),a=Math.random()*6.283,d=60+Math.random()*90;
+    s.className='fx';s.textContent=em[i%em.length];s.style.left=x+'px';s.style.top=y+'px';
+    s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');s.style.setProperty('--r',(Math.random()*120-60)+'deg');
+    document.body.appendChild(s);setTimeout(()=>s.remove(),1300);
+  }
+}
+show(0);
+$('faces').addEventListener('click',e=>{
+  burst(e.clientX,e.clientY,10);
+  if(ci<CARDS.length-1){ci++;show(ci);}
+  else{startWalk();}
+});
+
+// ---------- Shin dắt đi ----------
+function startWalk(){
+  $('faces').classList.remove('on');
+  $('wface').innerHTML=face('arc','up','open');
+  if(!$('walk').querySelector('.st'))for(let i=0;i<45;i++){const s=document.createElement('i');s.className='st';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*70}%;animation-delay:${Math.random()*2}s`;$('walk').appendChild(s);}
+  $('walk').classList.add('on');
+  setTimeout(()=>$('walk').classList.add('night'),400);
+  setTimeout(()=>{$('walk').classList.remove('on');$('gal').classList.add('on');startGalaxy();},3800);
+}
+
+// ---------- Rừng thiên hà ----------
+const cv=$('cv'),ctx=cv.getContext('2d');
+let W,H,stars=[],trees=[],holding=false,p=0,done=false,last=0,running=false,px=0,py=0,shoot=[];
+function hp(t){return [16*Math.pow(Math.sin(t),3),-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))+2];}
+function setup(){
+  const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;
+  cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+  const s=Math.min(W,H*0.9)/40,N=300;
+  stars=[];
+  for(let i=0;i<N;i++){
+    const t=Math.random()*Math.PI*2,k=i<N*0.55?1:Math.sqrt(Math.random())*0.95;
+    const [hx,hy]=hp(t);
+    stars.push({x:Math.random()*W,y:Math.random()*H*0.85,r:Math.random()*1.6+0.6,ph:Math.random()*6.28,f:Math.random()*2+1,a:Math.random()*10+2,
+      tx:W/2+hx*s*k,ty:H*0.42+hy*s*k});
+  }
+  trees=[];
+  for(let x=-20;x<W+40;x+=18+Math.random()*22){trees.push({x,h:70+Math.random()*130,w:30+Math.random()*30,s:Math.random()});}
+}
+function drawTrees(){
+  for(const l of [0,1]){
+    ctx.fillStyle=l?'#0a1030':'#05081c';
+    for(const t of trees){
+      const x=t.x+(l?12:0),b=H+5,h=t.h*(l?0.8:1.05);
+      for(let k=0;k<3;k++){
+        const yy=b-h*(k*0.28),ww=t.w*(1-k*0.22);
+        ctx.beginPath();ctx.moveTo(x,yy-h*0.45);ctx.lineTo(x-ww,yy);ctx.lineTo(x+ww,yy);ctx.fill();
+      }
+    }
+  }
+}
+function frame(now){
+  if(!running)return;
+  const dt=Math.min(now-last,50);last=now;
+  if(!done){
+    if(holding)p=Math.min(1,p+dt/3000);else p=Math.max(0,p-dt/900);
+    if(p>=1){done=true;finish();}
+  }
+  const e=p*p*(3-2*p),tm=now/1000;
+  ctx.clearRect(0,0,W,H);
+  if(e>0){
+    const g=ctx.createRadialGradient(W/2,H*0.42,0,W/2,H*0.42,Math.min(W,H)*0.6);
+    g.addColorStop(0,`rgba(255,130,170,${e*0.4})`);g.addColorStop(1,'rgba(255,130,170,0)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  }
+  ctx.globalCompositeOperation='lighter';
+  for(const s of stars){
+    const hx=s.x+Math.sin(tm*s.f*0.3+s.ph)*s.a*(1-e),hy=s.y+Math.cos(tm*s.f*0.3+s.ph)*s.a*(1-e);
+    const dx=s.tx-hx,dy=s.ty-hy,w=Math.sin(e*Math.PI)*0.6;
+    const x=hx+dx*e-dy*w,y=hy+dy*e+dx*w;
+    const tw=0.55+0.45*Math.sin(tm*s.f+s.ph);
+    ctx.fillStyle=`rgba(${255},${Math.round(240-90*e)},${Math.round(230-40*e)},${0.4+0.6*tw})`;
+    ctx.beginPath();ctx.arc(x,y,s.r*(1+e*0.7+e*0.3*Math.sin(tm*5+s.ph)),0,6.283);ctx.fill();
+  }
+  if(Math.random()<0.012&&shoot.length<3)shoot.push({x:Math.random()*W*0.7,y:Math.random()*H*0.3,l:0});
+  for(let i=shoot.length-1;i>=0;i--){
+    const m=shoot[i];m.l+=dt/700;m.x+=dt*0.9;m.y+=dt*0.45;const a=1-m.l;
+    if(a<=0){shoot.splice(i,1);continue;}
+    const g=ctx.createLinearGradient(m.x,m.y,m.x-120,m.y-60);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.strokeStyle=g;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(m.x-120,m.y-60);ctx.stroke();
+  }
+  if(p>0.01&&!done){
+    ctx.lineCap='round';ctx.lineWidth=5;ctx.strokeStyle='rgba(255,190,215,.9)';
+    ctx.beginPath();ctx.arc(px,py,38,-Math.PI/2,-Math.PI/2+6.283*p);ctx.stroke();
+    const g2=ctx.createRadialGradient(px,py,0,px,py,60);g2.addColorStop(0,`rgba(255,170,200,${0.5*p})`);g2.addColorStop(1,'rgba(255,170,200,0)');
+    ctx.fillStyle=g2;ctx.beginPath();ctx.arc(px,py,60,0,6.283);ctx.fill();
+  }
+  ctx.globalCompositeOperation='source-over';
+  drawTrees();
+  $('gtxt').style.opacity=holding&&p>0.02?0.0:1;
+  requestAnimationFrame(frame);
+}
+function startGalaxy(){setup();running=true;last=performance.now();requestAnimationFrame(frame);}
+addEventListener('resize',()=>{if(running)setup();});
+const gal=$('gal');
+gal.addEventListener('pointerdown',e=>{e.preventDefault();holding=true;px=e.clientX;py=e.clientY;});
+gal.addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;});
+['pointerup','pointercancel','pointerleave'].forEach(n=>gal.addEventListener(n,()=>holding=false));
+gal.addEventListener('contextmenu',e=>e.preventDefault());
+
+function finish(){
+  holding=false;
+  for(let i=0;i<3;i++)setTimeout(()=>burst(W/2,H*0.42,14),i*220);
+  $('flash').style.transitionDelay='.5s';$('flash').style.opacity=1;
+  setTimeout(()=>{
+    running=false;$('gal').classList.remove('on');
+    const end=$('end');end.classList.add('on');end.scrollTop=0;
+    $('flash').style.transitionDelay='0s';$('flash').style.opacity=0;
+    const em=['✨','💛','⭐','🌙','💫'];
+    for(let i=0;i<22;i++){const s=document.createElement('span');s.className='fl';s.textContent=em[i%5];
+      s.style.left=Math.random()*100+'vw';s.style.fontSize=(14+Math.random()*16)+'px';
+      s.style.setProperty('--sx',(Math.random()*80-40)+'px');
+      s.style.animationDuration=(9+Math.random()*9)+'s';s.style.animationDelay=(Math.random()*8)+'s';
+      document.body.appendChild(s);}
+  },1500);
+}
+</script>
 </body>
 </html>
